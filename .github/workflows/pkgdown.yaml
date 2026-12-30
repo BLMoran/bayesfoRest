@@ -33,7 +33,13 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::pkgdown, local::.
+          # These need the JAGS 5 system library, and the site runs no JAGS code
+          extra-packages: |
+            any::pkgdown
+            local::.
+            R2jags=?ignore
+            RoBMA=?ignore
+            BayesTools=?ignore
           needs: website
 
       - name: Build site
