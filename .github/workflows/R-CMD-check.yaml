@@ -42,13 +42,15 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           # local::. lets Quarto find bayesfoRest when it builds palettes.qmd on Windows
-          # The ignored packages need the JAGS 5 system library, and no check runs JAGS code
+          # The ignored packages need JAGS 5 or slow Stan compilation, and no check runs them
           extra-packages: |
             any::rcmdcheck
             local::.
             R2jags=?ignore
             RoBMA=?ignore
             BayesTools=?ignore
+            rstanarm=?ignore
+            MetaStan=?ignore
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2
