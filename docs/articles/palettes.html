@@ -13,9 +13,9 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Source_Code_Pro-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Montserrat-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Source_Code_Pro-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Montserrat-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="palettes_files/libs/quarto-html/popper.min.js"></script><script src="palettes_files/libs/quarto-html/tippy.umd.min.js"></script><link href="palettes_files/libs/quarto-html/tippy.css" rel="stylesheet">
@@ -86,12 +86,12 @@
 
 
 
-    <div class="cell">
+    <div class="cell" data-original.code="library(bayesfoRest)">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/BLMoran/bayesfoRest" class="external-link">bayesfoRest</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>bayesfoRest comes with 12 colour palettes, five of them colourblind-friendly. Pass one to <code>color_palette</code> by name:</p>
-<div class="cell">
+<div class="cell" data-original.code='["bayes_forest(","  model = model_bin,","  data = binary_es,","  measure = "OR",","  study_var = Author,","  year_var = Year,","  n_ctrl = N_Control,","  n_int = N_Intervention,","  event_ctrl = Event_Control,","  event_int = Event_Intervention,","  xlim = c(0.1, 3.5),","  color_palette = "ocean"",")"]'>
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/bayes_forest.html">bayes_forest</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">model_bin</span>,</span>
@@ -111,7 +111,7 @@
 <p><code>color_palette</code> works in <code><a href="../reference/bayes_forest.html">bayes_forest()</a></code>, <code><a href="../reference/forest_sens_plot.html">forest_sens_plot()</a></code>, <code><a href="../reference/sensitivity_plot.html">sensitivity_plot()</a></code>, <code><a href="../reference/overall_plot.html">overall_plot()</a></code>, <code><a href="../reference/funnel_plot.html">funnel_plot()</a></code>, <code><a href="../reference/ecdf_model_plot.html">ecdf_model_plot()</a></code> and <code><a href="../reference/ecdf_prior_plot.html">ecdf_prior_plot()</a></code>. Risk of bias plots keep their standard colours.</p>
 <section class="level2"><h2 id="see-the-palettes">See the palettes<a class="anchor" aria-label="anchor" href="#see-the-palettes"></a>
 </h2>
-<div class="cell">
+<div class="cell" data-original.code="bf_show_palettes()">
 <div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/bf_show_palettes.html">bf_show_palettes</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output-display">
@@ -122,7 +122,7 @@
 </div>
 </div>
 <p>To see the hex codes for one palette, print it:</p>
-<div class="cell">
+<div class="cell" data-original.code="bf_palettes$ocean">
 <div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bf_palettes</span><span class="op">$</span><span class="va">ocean</span></span>
 <span><span class="co">#&gt; &lt;bf_palette&gt; ocean</span></span>
@@ -136,7 +136,7 @@
 </div>
 </section><section class="level2"><h2 id="colourblind-friendly-palettes">Colourblind-friendly palettes<a class="anchor" aria-label="anchor" href="#colourblind-friendly-palettes"></a>
 </h2>
-<div class="cell">
+<div class="cell" data-original.code="bf_show_palettes(colorblind_only = TRUE)">
 <div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/bf_show_palettes.html">bf_show_palettes</a></span><span class="op">(</span>colorblind_only <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output-display">
@@ -225,7 +225,7 @@
 </section><section class="level2"><h2 id="change-individual-colours">Change individual colours<a class="anchor" aria-label="anchor" href="#change-individual-colours"></a>
 </h2>
 <p>An individual <code>color_*</code> argument overrides the palette:</p>
-<div class="cell">
+<div class="cell" data-original.code='["bayes_forest(","  model = model_bin,","  data = binary_es,","  measure = "OR",","  study_var = Author,","  year_var = Year,","  n_ctrl = N_Control,","  n_int = N_Intervention,","  event_ctrl = Event_Control,","  event_int = Event_Intervention,","  color_palette = "ocean",","  color_study_posterior = "grey70"",")"]'>
 <div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/bayes_forest.html">bayes_forest</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">model_bin</span>,</span>
@@ -242,7 +242,7 @@
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>To reuse a change across several plots, edit a copy of the palette:</p>
-<div class="cell">
+<div class="cell" data-original.code='["my_ocean &lt;- bf_palettes$ocean","my_ocean["pooled"] &lt;- "#1D3557"","","bf_show_palettes(list(ocean = bf_palettes$ocean, my_ocean = my_ocean))"]'>
 <div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">my_ocean</span> <span class="op">&lt;-</span> <span class="va">bf_palettes</span><span class="op">$</span><span class="va">ocean</span></span>
 <span><span class="va">my_ocean</span><span class="op">[</span><span class="st">"pooled"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"#1D3557"</span></span>
@@ -255,7 +255,7 @@
 </div>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code='["overall_plot(","  model = model_bin,","  data = binary_es,","  measure = "OR",","  add_tau = TRUE,","  color_palette = my_ocean",")"]'>
 <div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/overall_plot.html">overall_plot</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">model_bin</span>,</span>
@@ -268,7 +268,7 @@
 </section><section class="level2"><h2 id="use-your-own-colours">Use your own colours<a class="anchor" aria-label="anchor" href="#use-your-own-colours"></a>
 </h2>
 <p>Give a vector named by part of the plot. Any part you leave out keeps its default colour:</p>
-<div class="cell">
+<div class="cell" data-original.code='["my_colours &lt;- c(","  study = "#A8DADC",","  pooled = "#1D3557",","  prediction = "#F4A261",","  shrinkage = "#6D597A"",")","","bayes_forest(","  model = model_bin,","  data = binary_es,","  measure = "OR",","  study_var = Author,","  year_var = Year,","  n_ctrl = N_Control,","  n_int = N_Intervention,","  event_ctrl = Event_Control,","  event_int = Event_Intervention,","  color_palette = my_colours",")"]'>
 <div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">my_colours</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  study <span class="op">=</span> <span class="st">"#A8DADC"</span>,</span>
@@ -294,7 +294,7 @@
 </section><section class="level2"><h2 id="plots-that-compare-groups">Plots that compare groups<a class="anchor" aria-label="anchor" href="#plots-that-compare-groups"></a>
 </h2>
 <p><code><a href="../reference/ecdf_model_plot.html">ecdf_model_plot()</a></code>, <code><a href="../reference/ecdf_prior_plot.html">ecdf_prior_plot()</a></code> and <code><a href="../reference/funnel_plot.html">funnel_plot()</a></code> with <code>subgroup = TRUE</code> give each group its own colour, taken from the palette in order. If there are more groups than colours, the palette is blended to make enough.</p>
-<div class="cell">
+<div class="cell" data-original.code='["priors &lt;- list(","  vague = list(","    name = "Vague",","    mu_prior = bf_normal(0, 10),","    tau_prior = bf_half_cauchy(0, 1)),","  weakreg = list(","    name = "Weakly Regularising",","    mu_prior = bf_normal(0, 1),","    tau_prior = bf_half_cauchy(0, 0.5)),","  informative = list(","    name = "Informative",","    mu_prior = bf_normal(0, 0.5),","    tau_prior = bf_half_cauchy(0, 0.3))",")","","ecdf_prior_plot(","  model = model_bin,","  data = binary_es,","  priors = priors,","  measure = "OR",","  color_palette = "cb_okabe_ito"",")"]'>
 <div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">priors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  vague <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
@@ -320,7 +320,7 @@
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>To choose the colour for each group, name the vector by group:</p>
-<div class="cell">
+<div class="cell" data-original.code='["ecdf_prior_plot(","  model = model_bin,","  data = binary_es,","  priors = priors,","  measure = "OR",","  color_palette = c(","    "Vague" = "#BBBBBB",","    "Weakly Regularising" = "#4477AA",","    "Informative" = "#EE6677")",")"]'>
 <div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ecdf_prior_plot.html">ecdf_prior_plot</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">model_bin</span>,</span>
@@ -336,7 +336,7 @@
 </section><section class="level2"><h2 id="use-a-paletteer-palette">Use a paletteer palette<a class="anchor" aria-label="anchor" href="#use-a-paletteer-palette"></a>
 </h2>
 <p>Any discrete palette from <a href="https://emilhvitfeldt.github.io/paletteer/" class="external-link">paletteer</a> works as <code>"package::palette"</code>. Some palettes need their source package installed.</p>
-<div class="cell">
+<div class="cell" data-original.code='["bayes_forest(","  model = model_bin,","  data = binary_es,","  measure = "OR",","  study_var = Author,","  year_var = Year,","  n_ctrl = N_Control,","  n_int = N_Intervention,","  event_ctrl = Event_Control,","  event_int = Event_Intervention,","  color_palette = "ggsci::nrc_npg"",")"]'>
 <div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/bayes_forest.html">bayes_forest</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">model_bin</span>,</span>

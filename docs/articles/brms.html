@@ -13,9 +13,9 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Source_Code_Pro-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Montserrat-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Source_Code_Pro-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Montserrat-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="brms_files/libs/quarto-html/popper.min.js"></script><script src="brms_files/libs/quarto-html/tippy.umd.min.js"></script><link href="brms_files/libs/quarto-html/tippy.css" rel="stylesheet">
@@ -90,7 +90,7 @@
 <section class="level2"><h2 id="fit-the-model">Fit the model<a class="anchor" aria-label="anchor" href="#fit-the-model"></a>
 </h2>
 <p>bayesfoRest expects a two-column effect-and-standard-error outcome, fit with <code><a href="https://paulbuerkner.com/brms/reference/brm.html" class="external-link">brms::brm()</a></code>. Prepare the effect sizes with <code><a href="https://wviechtb.github.io/metafor/reference/escalc.html" class="external-link">metafor::escalc()</a></code> first:</p>
-<div class="cell">
+<div class="cell" data-original.code='["library(metafor)","library(brms)","library(bayesfoRest)","","binary_es &lt;- escalc(","  measure = "OR",","  ai = Event_Intervention, bi = Outcome_Intervention_No,","  ci = Event_Control, di = Outcome_Control_No,","  n1i = N_Intervention, n2i = N_Control,","  data = binary_outcome) |&gt;","  dplyr::mutate(sei = sqrt(vi))"]'>
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.metafor-project.org" class="external-link">metafor</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/paul-buerkner/brms" class="external-link">brms</a></span><span class="op">)</span></span>
@@ -105,7 +105,7 @@
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>sei <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">vi</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>A random-effect (hierarchical) model includes <code>(1 | Author)</code>; a common-effect model drops it:</p>
-<div class="cell">
+<div class="cell" data-original.code='["# Random-effect","model_re &lt;- brm(","  yi | se(sei) ~ 1 + (1 | Author),","  family = gaussian(),","  data = binary_es,","  prior = prior(normal(0, 1), class = Intercept) +","          prior(cauchy(0, 0.5), class = sd),","  iter = 4000,","  cores = parallel::detectCores(),","  control = list(adapt_delta = 0.99),","  silent = 2)","","# Common-effect","model_ce &lt;- brm(","  yi | se(sei) ~ 1,","  family = gaussian(),","  data = binary_es,","  prior = prior(normal(0, 1), class = Intercept),","  iter = 4000,","  cores = parallel::detectCores(),","  control = list(adapt_delta = 0.99),","  silent = 2)"]'>
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Random-effect</span></span>
 <span><span class="va">model_re</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brm.html" class="external-link">brm</a></span><span class="op">(</span></span>
@@ -134,7 +134,7 @@
 </section><section class="level2"><h2 id="subgroup-analysis">Subgroup analysis<a class="anchor" aria-label="anchor" href="#subgroup-analysis"></a>
 </h2>
 <p>With <code>subgroup = TRUE</code>, bayesfoRest needs a per-subgroup pooled estimate. For brms it gets one automatically: <code>refit_for_subgroup.brmsfit()</code> calls <code>stats::update(model, newdata = &lt;subgroup rows&gt;, recompile = FALSE)</code> for each subgroup, reusing the compiled Stan model so this stays fast.</p>
-<div class="cell">
+<div class="cell" data-original.code='["bayes_forest(","  model = model_re,","  data = binary_es,","  measure = "OR",","  study_var = Author,","  year_var = Year,","  n_ctrl = N_Control,","  n_int = N_Intervention,","  event_ctrl = Event_Control,","  event_int = Event_Intervention,","  subgroup = TRUE,","  subgroup_var = Subgroup,","  xlim = c(0.1, 3.5)",")"]'>
 <div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/bayes_forest.html">bayes_forest</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">model_re</span>,</span>
@@ -154,7 +154,7 @@
 <p>Backends without a <code>refit_for_subgroup()</code> method fall back to approximating subgroup effects from the overall model, with a warning. brms (along with bayesmeta, MetaStan, rstanarm and bayesma) refits properly.</p>
 </section><section class="level2"><h2 id="overall-and-funnel-plots">Overall and funnel plots<a class="anchor" aria-label="anchor" href="#overall-and-funnel-plots"></a>
 </h2>
-<div class="cell">
+<div class="cell" data-original.code='["overall_plot(","  model = model_re,","  data = binary_es,","  measure = "OR",","  add_tau = TRUE,","  add_pred = TRUE,","  incl_mu_prior = TRUE,","  incl_tau_prior = TRUE",")"]'>
 <div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/overall_plot.html">overall_plot</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">model_re</span>,</span>
@@ -167,7 +167,7 @@
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <p><code>incl_mu_prior</code>/<code>incl_tau_prior</code> read the priors directly from the brms fit (via <code><a href="https://mc-stan.org/rstantools/reference/prior_summary.html" class="external-link">brms::prior_summary()</a></code>) and draw them on the same density scale as the posteriors – no need to re-specify them. This is currently only automatic for brms and bayesmeta; other backends need <code>mu_prior</code>/<code>tau_prior</code> passed in explicitly (e.g. <code>mu_prior = bf_normal(0, 1)</code>).</p>
-<div class="cell">
+<div class="cell" data-original.code='["funnel_plot(","  model = model_re,","  data = binary_es,","  measure = "OR",","  study_var = Author,","  year_var = Year,","  yi_col = "yi",","  sei_col = "sei"",")"]'>
 <div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/funnel_plot.html">funnel_plot</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">model_re</span>,</span>
@@ -182,7 +182,7 @@
 </section><section class="level2"><h2 id="prior-sensitivity">Prior sensitivity<a class="anchor" aria-label="anchor" href="#prior-sensitivity"></a>
 </h2>
 <p>brms can fit every prior family <code>bf_*()</code> offers – <code><a href="../reference/bf_priors.html">bf_normal()</a></code>, <code><a href="../reference/bf_priors.html">bf_student_t()</a></code>, <code><a href="../reference/bf_priors.html">bf_half_normal()</a></code>, <code><a href="../reference/bf_priors.html">bf_half_cauchy()</a></code>, <code><a href="../reference/bf_priors.html">bf_half_t()</a></code>, <code><a href="../reference/bf_priors.html">bf_exponential()</a></code>, <code><a href="../reference/bf_priors.html">bf_lognormal()</a></code>, <code><a href="../reference/bf_priors.html">bf_uniform()</a></code>, and the empirical <code><a href="../reference/bf_turner.html">bf_turner()</a></code>/<code><a href="../reference/bf_turner.html">bf_rhodes()</a></code> priors – so <code><a href="../reference/sensitivity_plot.html">sensitivity_plot()</a></code>, <code><a href="../reference/ecdf_model_plot.html">ecdf_model_plot()</a></code> and <code><a href="../reference/ecdf_prior_plot.html">ecdf_prior_plot()</a></code> all work without restriction. Write the priors you want to compare with the <code>bf_*()</code> helpers:</p>
-<div class="cell">
+<div class="cell" data-original.code='["priors &lt;- list(","  vague = list(","    name      = "Vague",","    mu_prior  = bf_normal(0, 10),","    tau_prior = bf_half_cauchy(0, 1)),","  weakreg = list(","    name      = "Weakly Regularising",","    mu_prior  = bf_normal(0, 1),","    tau_prior = bf_half_cauchy(0, 0.5)),","  informative = list(","    name      = "Informative",","    mu_prior  = bf_normal(0, 0.5),","    tau_prior = bf_half_cauchy(0, 0.3))",")"]'>
 <div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">priors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  vague <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
@@ -200,7 +200,7 @@
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <p><code><a href="../reference/sensitivity_plot.html">sensitivity_plot()</a></code> refits <code>model_re</code> under each prior and draws the pooled effect from every section you ask for. <code>incl_random_effect</code> (default <code>TRUE</code>) keeps the original random-effect sections; <code>incl_common_effect = TRUE</code> adds a common-effect refit for the same priors; <code>exclude_high_rob = TRUE</code> adds a section excluding studies with a high overall risk of bias (needs <code>rob_var</code>):</p>
-<div class="cell">
+<div class="cell" data-original.code='["sensitivity_plot(","  model = model_re,","  data = binary_es,","  priors = priors,","  measure = "OR",","  rob_var = Overall,","  incl_random_effect = TRUE,","  incl_common_effect = TRUE,","  exclude_high_rob = TRUE,","  xlim = c(0.25, 1.5)",")"]'>
 <div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/sensitivity_plot.html">sensitivity_plot</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">model_re</span>,</span>
@@ -215,7 +215,7 @@
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <p><code><a href="../reference/ecdf_model_plot.html">ecdf_model_plot()</a></code> fixes one prior and compares strategies (sections); <code><a href="../reference/ecdf_prior_plot.html">ecdf_prior_plot()</a></code> fixes one section and compares priors:</p>
-<div class="cell">
+<div class="cell" data-original.code='["ecdf_model_plot(","  model = model_re,","  data = binary_es,","  priors = priors["weakreg"],","  measure = "OR",","  rob_var = Overall,","  incl_common_effect = TRUE,","  exclude_high_rob = TRUE,","  xlim = c(0.25, 1.5)",")","","ecdf_prior_plot(","  model = model_re,","  data = binary_es,","  priors = priors,","  measure = "OR",","  xlim = c(0.25, 1.5)",")"]'>
 <div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ecdf_model_plot.html">ecdf_model_plot</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">model_re</span>,</span>

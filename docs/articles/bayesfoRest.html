@@ -13,9 +13,9 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Source_Code_Pro-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Montserrat-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Source_Code_Pro-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Montserrat-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="bayesfoRest_files/libs/quarto-html/popper.min.js"></script><script src="bayesfoRest_files/libs/quarto-html/tippy.umd.min.js"></script><link href="bayesfoRest_files/libs/quarto-html/tippy.css" rel="stylesheet">
@@ -89,7 +89,7 @@
     <p>bayesfoRest draws forest plots from a fitted Bayesian meta-analysis. You fit the model with whichever backend you prefer (brms, bayesmeta, MetaStan, rstanarm, rstan, cmdstanr, bayesma, RoBMA or R2jags), then pass it to <code><a href="../reference/bayes_forest.html">bayes_forest()</a></code> together with the study-level data.</p>
 <section class="level2"><h2 id="prepare-the-data-and-fit-a-model">Prepare the data and fit a model<a class="anchor" aria-label="anchor" href="#prepare-the-data-and-fit-a-model"></a>
 </h2>
-<div class="cell">
+<div class="cell" data-original.code='["library(metafor)","library(brms)","library(bayesfoRest)","","# Compute log odds ratios with {metafor}","binary_es &lt;- escalc(","  measure = "OR",","  ai = Event_Intervention, bi = Outcome_Intervention_No,","  ci = Event_Control, di = Outcome_Control_No,","  n1i = N_Intervention, n2i = N_Control,","  data = binary_outcome) |&gt;","  dplyr::mutate(sei = sqrt(vi))","","# Fit a random-effect meta-analysis with brms","model_bin &lt;- brm(","  yi | se(sei) ~ 1 + (1 | Author),","  family = gaussian(),","  data = binary_es,","  prior = prior(normal(0, 1), class = Intercept) +","          prior(cauchy(0, 0.5), class = sd),","  iter = 4000,","  cores = parallel::detectCores(),","  control = list(adapt_delta = 0.99),","  silent = 2)"]'>
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.metafor-project.org" class="external-link">metafor</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/paul-buerkner/brms" class="external-link">brms</a></span><span class="op">)</span></span>
@@ -119,7 +119,7 @@
 </section><section class="level2"><h2 id="create-the-forest-plot">Create the forest plot<a class="anchor" aria-label="anchor" href="#create-the-forest-plot"></a>
 </h2>
 <p>Name the columns that hold the study label, year and arm-level data. For a binary outcome these are the group sizes and event counts:</p>
-<div class="cell">
+<div class="cell" data-original.code='["bayes_forest(","  model = model_bin,","  data = binary_es,","  measure = "OR",","  study_var = Author,","  year_var = Year,","  n_ctrl = N_Control,","  n_int = N_Intervention,","  event_ctrl = Event_Control,","  event_int = Event_Intervention,","  title = "Treatment Effect on Binary Outcome",","  subtitle = "Bayesian Random-Effect Meta-Analysis (Odds Ratio)",","  xlim = c(0.1, 3.5)",")"]'>
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/bayes_forest.html">bayes_forest</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">model_bin</span>,</span>

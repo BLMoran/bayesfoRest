@@ -66,4 +66,4 @@ LazyData: true
 Roxygen: list(markdown = TRUE)
 VignetteBuilder: quarto
 Config/Needs/website: rmarkdown, quarto
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2
