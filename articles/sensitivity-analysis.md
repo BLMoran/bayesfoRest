@@ -31,10 +31,7 @@ etc. – see
 [`?bf_priors`](https://blmoran.github.io/bayesfoRest/reference/bf_priors.md)
 for the full set and which backends can fit each one exactly). Refitting
 under each prior works for `brmsfit`, `bayesmeta`, `meta_stan`, and
-`brma` (a single
-[`RoBMA::brma()`](https://fbartos.github.io/RoBMA/reference/brma.html)
-fit, not a
-[`RoBMA::RoBMA()`](https://fbartos.github.io/RoBMA/reference/RoBMA.html)
+`brma` (a single `RoBMA::brma()` fit, not a `RoBMA::RoBMA()`
 model-averaged ensemble) models; other backends raise an error naming
 the unsupported model class.
 
@@ -185,14 +182,12 @@ sensitivity_plot(
 `incl_robma`, `incl_robma_bma`, `incl_pet_peese`, and
 `incl_selection_weight` add extra sections built from a separately
 fitted RoBMA object, passed in as `robma_fit` (a single fit, or a named
-list with one fit per prior level – here, one
-[`RoBMA::RoBMA()`](https://fbartos.github.io/RoBMA/reference/RoBMA.html)
-ensemble per entry in `priors`, using the same / specifications
-translated into
-[`RoBMA::prior()`](https://fbartos.github.io/RoBMA/reference/prior.html)
-objects). `incl_robma` and `incl_robma_bma` are independent – see [What
-the RoBMA sections show](#what-the-robma-sections-show) below for why
-you might want one without the other:
+list with one fit per prior level – here, one `RoBMA::RoBMA()` ensemble
+per entry in `priors`, using the same / specifications translated into
+`RoBMA::prior()` objects). `incl_robma` and `incl_robma_bma` are
+independent – see [What the RoBMA sections
+show](#what-the-robma-sections-show) below for why you might want one
+without the other:
 
 ``` r
 

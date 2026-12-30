@@ -1,4 +1,4 @@
-# Funnel Plot (multi-backend)
+# Funnel Plot
 
 Publication-ready funnel plot for meta-analysis, displaying study-level
 effect sizes against their precision (standard error), styled to match
@@ -52,7 +52,8 @@ funnel_plot(
   subtitle = NULL,
   x_label = NULL,
   title_align = "left",
-  font = NULL
+  font = NULL,
+  color_palette = NULL
 )
 ```
 
@@ -141,6 +142,13 @@ funnel_plot(
 - title, subtitle, title_align, font:
 
   Display options.
+
+- color_palette:
+
+  Colour palette: the name of a built-in palette (see
+  [bf_palettes](https://blmoran.github.io/bayesfoRest/reference/bf_palettes.md)),
+  a vector of colours, or a paletteer name such as "ggsci::nrc_npg".
+  Individual `color_*` arguments override it. Default is NULL.
 
 ## Value
 

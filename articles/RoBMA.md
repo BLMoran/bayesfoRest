@@ -76,10 +76,8 @@ also works directly with a RoBMA model.
 
 ## Prior sensitivity – two different roles for RoBMA
 
-`model_robma` here is a `brma` fit
-([`RoBMA::brma()`](https://fbartos.github.io/RoBMA/reference/brma.html),
-a single model with `prior_effect`/`prior_heterogeneity`), not a
-[`RoBMA::RoBMA()`](https://fbartos.github.io/RoBMA/reference/RoBMA.html)
+`model_robma` here is a `brma` fit (`RoBMA::brma()`, a single model with
+`prior_effect`/`prior_heterogeneity`), not a `RoBMA::RoBMA()`
 model-averaged ensemble, and it can be used as the primary `model` in
 [`forest_sens_plot()`](https://blmoran.github.io/bayesfoRest/reference/forest_sens_plot.md),
 [`sensitivity_plot()`](https://blmoran.github.io/bayesfoRest/reference/sensitivity_plot.md),
@@ -87,9 +85,8 @@ model-averaged ensemble, and it can be used as the primary `model` in
 and
 [`ecdf_prior_plot()`](https://blmoran.github.io/bayesfoRest/reference/ecdf_prior_plot.md)
 – each `bf_*()` prior in your `priors` list is translated to a
-[`RoBMA::prior()`](https://fbartos.github.io/RoBMA/reference/prior.html)
-object and the model is refit under it, the same way brms, bayesmeta,
-and MetaStan do.
+`RoBMA::prior()` object and the model is refit under it, the same way
+brms, bayesmeta, and MetaStan do.
 [`bf_rhodes()`](https://blmoran.github.io/bayesfoRest/reference/bf_turner.md)’s
 log-t prior has no RoBMA/BayesTools equivalent and is the one family it
 can’t fit exactly; see

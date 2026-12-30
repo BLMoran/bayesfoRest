@@ -48,6 +48,7 @@ overall_plot(
   tau_slab_scale = 0.7,
   font = NULL,
   plot_arrangement = "vertical",
+  color_palette = NULL,
   ...
 )
 ```
@@ -221,6 +222,13 @@ overall_plot(
 - plot_arrangement:
 
   Character, "vertical" (stacked) or "horizontal" (side by side).
+
+- color_palette:
+
+  Colour palette: the name of a built-in palette (see
+  [bf_palettes](https://blmoran.github.io/bayesfoRest/reference/bf_palettes.md)),
+  a vector of colours, or a paletteer name such as "ggsci::nrc_npg".
+  Individual `color_*` arguments override it. Default is NULL.
 
 - ...:
 

@@ -3,8 +3,7 @@
 Writes a JAGS model file for common meta-analysis models (binary,
 continuous, count outcomes) with a user-specified prior on the
 between-study standard deviation (sigma). These model files can be
-passed directly to
-[`R2jags::jags()`](https://rdrr.io/pkg/R2jags/man/jags.html).
+passed directly to `R2jags::jags()`.
 
 ## Usage
 
@@ -71,8 +70,7 @@ jags_prior_uniform(upper = 5)
 
 ## Value
 
-The file path (invisibly), for passing to
-[`R2jags::jags()`](https://rdrr.io/pkg/R2jags/man/jags.html).
+The file path (invisibly), for passing to `R2jags::jags()`.
 
 ## Functions
 

@@ -26,3 +26,10 @@ Prior and model-strategy sensitivity across every supported backend
 
 - [Sensitivity
   Analysis](https://blmoran.github.io/bayesfoRest/articles/sensitivity-analysis.md):
+
+### Colour Palettes
+
+Built-in palettes and how to use your own colours
+
+- [Colour
+  Palettes](https://blmoran.github.io/bayesfoRest/articles/palettes.md):

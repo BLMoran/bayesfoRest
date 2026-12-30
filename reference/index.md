@@ -13,7 +13,7 @@ Core functions for creating Bayesian forest plots
 - [`overall_plot()`](https://blmoran.github.io/bayesfoRest/reference/overall_plot.md)
   : Create posterior plots for Bayesian meta-analysis
 - [`funnel_plot()`](https://blmoran.github.io/bayesfoRest/reference/funnel_plot.md)
-  : Funnel Plot (multi-backend)
+  : Funnel Plot
 
 ## Sensitivity Analysis
 
@@ -25,9 +25,9 @@ publication-bias adjustments
 - [`sensitivity_plot()`](https://blmoran.github.io/bayesfoRest/reference/sensitivity_plot.md)
   : Generate Sensitivity Analysis Plot for Bayesian Meta-Analysis
 - [`ecdf_model_plot()`](https://blmoran.github.io/bayesfoRest/reference/ecdf_model_plot.md)
-  : ECDF Plot Comparing Model Strategies (fixed prior)
+  : ECDF Plot Comparing MA Models ( with a fixed prior)
 - [`ecdf_prior_plot()`](https://blmoran.github.io/bayesfoRest/reference/ecdf_prior_plot.md)
-  : ECDF Plot Comparing Priors (fixed section)
+  : ECDF Plot Comparing Priors (with a fixed MA model)
 - [`bf_normal()`](https://blmoran.github.io/bayesfoRest/reference/bf_priors.md)
   [`bf_student_t()`](https://blmoran.github.io/bayesfoRest/reference/bf_priors.md)
   [`bf_half_normal()`](https://blmoran.github.io/bayesfoRest/reference/bf_priors.md)
@@ -40,6 +40,15 @@ publication-bias adjustments
 - [`bf_turner()`](https://blmoran.github.io/bayesfoRest/reference/bf_turner.md)
   [`bf_rhodes()`](https://blmoran.github.io/bayesfoRest/reference/bf_turner.md)
   : Empirical Heterogeneity Priors
+
+## Colour Palettes
+
+Built-in palettes, including colourblind-friendly options
+
+- [`bf_palettes`](https://blmoran.github.io/bayesfoRest/reference/bf_palettes.md)
+  : Built-in colour palettes
+- [`bf_show_palettes()`](https://blmoran.github.io/bayesfoRest/reference/bf_show_palettes.md)
+  : Preview colour palettes
 
 ## Example Datasets
 
