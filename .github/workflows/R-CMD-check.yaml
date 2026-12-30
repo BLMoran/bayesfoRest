@@ -41,7 +41,12 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          # These need the JAGS 5 system library, and no check runs JAGS code
+          extra-packages: |
+            any::rcmdcheck
+            R2jags=?ignore
+            RoBMA=?ignore
+            BayesTools=?ignore
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2
