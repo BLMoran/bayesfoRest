@@ -39,6 +39,10 @@
 #' @param null_value,add_null_line Null-effect line.
 #' @param label_studies Logical; label points with study (year).
 #' @param title,subtitle,title_align,font Display options.
+#' @param color_palette Colour palette: the name of a built-in palette (see
+#'   [bf_palettes]), a vector of colours, or a paletteer name such as
+#'   "ggsci::nrc_npg". Individual `color_*` arguments override it. Default is
+#'   NULL.
 #'
 #' @return A ggplot object.
 #' @export
@@ -85,7 +89,18 @@ funnel_plot <- function(model,
                         subtitle = NULL,
                         x_label = NULL,
                         title_align = "left",
-                        font = NULL) {
+                        font = NULL,
+                        color_palette = NULL) {
+
+  # Palette colours, except where an individual colour was supplied
+  supplied_args <- names(match.call())
+  rlang::env_bind(rlang::current_env(), !!!palette_args(
+    color_palette,
+    supplied = supplied_args,
+    args = c(
+      color_points = "study",
+      color_points_outline = "study_outline",
+      color_pooled = "pooled")))
 
   pooled_line <- rlang::arg_match(pooled_line)
 
@@ -251,7 +266,14 @@ funnel_plot <- function(model,
         ggplot2::aes(fill = Subgroup),
         shape = 21, size = point_size,
         color = color_points_outline, stroke = 0.6) +
-      ggplot2::scale_fill_brewer(palette = "Set2", name = "Subgroup")
+      {if (is.null(color_palette)) {
+        ggplot2::scale_fill_brewer(palette = "Set2", name = "Subgroup")
+      } else {
+        ggplot2::scale_fill_manual(
+          values = palette_group_colors(
+            color_palette, sort(unique(as.character(plot_data$Subgroup)))),
+          name = "Subgroup")
+      }}
   } else {
     p <- p +
       ggplot2::geom_point(

@@ -1,4 +1,4 @@
-# ECDF Plot Comparing Model Strategies (fixed prior)
+# ECDF Plot Comparing MA Models ( with a fixed prior)
 
 ECDF (+ optional density) comparing sensitivity model strategies – All
 studies, Excluding High RoB, PET-PEESE, Mixture Model, BMA – for a
@@ -96,10 +96,16 @@ ecdf_model_plot(
 
   Arm labels for the density panel.
 
-- title, subtitle, x_label, xlim, x_breaks, color_palette, show_density,
-  font:
+- title, subtitle, x_label, xlim, x_breaks, show_density, font:
 
   Display options.
+
+- color_palette:
+
+  Colour palette: the name of a built-in palette (see
+  [bf_palettes](https://blmoran.github.io/bayesfoRest/reference/bf_palettes.md)),
+  a vector of colours (optionally named by group), or a paletteer name
+  such as "ggsci::nrc_npg". Default is NULL.
 
 ## Value
 

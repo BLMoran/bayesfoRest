@@ -107,22 +107,18 @@ models.
 \dontrun{
 priors <- list(
   vague = list(
-    name      = "Vague",
-    mu_prior  = bf_normal(0, 10),
-    tau_prior = bf_half_cauchy(0, 1)
-  ),
+    name = "Vague",
+    mu_prior = bf_normal(0, 10),
+    tau_prior = bf_half_cauchy(0, 1)),
   weakreg = list(
-    name      = "Weakly Regularising",
-    mu_prior  = bf_student_t(3, 0, 1),
-    tau_prior = bf_half_normal(0, 0.5)
-  ),
+    name = "Weakly Regularising",
+    mu_prior = bf_student_t(3, 0, 1),
+    tau_prior = bf_half_normal(0, 0.5)),
   empirical = list(
-    name      = "Empirical (Turner)",
-    mu_prior  = bf_normal(0, 1),
+    name = "Empirical (Turner)",
+    mu_prior = bf_normal(0, 1),
     tau_prior = bf_turner("all-cause mortality",
-                          "pharmacological", "placebo / control")
-  )
-)
+                          "pharmacological", "placebo / control")))
 
 sensitivity_plot(model, data, priors = priors, measure = "OR")
 }

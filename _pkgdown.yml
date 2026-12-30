@@ -60,6 +60,8 @@ navbar:
         - text: "---"
         - text: Sensitivity Analysis
           href: articles/sensitivity-analysis.html
+        - text: Colour Palettes
+          href: articles/palettes.html
     news:
       text: Changelog
       href: news/index.html
@@ -96,6 +98,12 @@ reference:
       - bf_priors
       - bf_turner
 
+  - title: Colour Palettes
+    desc: Built-in palettes, including colourblind-friendly options
+    contents:
+      - bf_palettes
+      - bf_show_palettes
+
   - title: Example Datasets
     desc: Example data for binary and continuous outcomes
     contents:
@@ -123,3 +131,8 @@ articles:
       - sensitivity-analysis
 
   
+
+  - title: Colour Palettes
+    desc: Built-in palettes and how to use your own colours
+    contents:
+      - palettes

@@ -119,6 +119,7 @@
     color_values <- RColorBrewer::brewer.pal(n_colors, "Set1")[seq_len(n_levels)]
     color_palette <- stats::setNames(unname(color_values), present_levels)
   } else {
+    color_palette <- palette_group_colors(color_palette, present_levels)
     missing_levels <- setdiff(present_levels, names(color_palette))
     if (length(missing_levels) > 0) {
       warning("Some groups missing from color_palette: ",

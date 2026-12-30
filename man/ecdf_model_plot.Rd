@@ -2,7 +2,7 @@
 % Please edit documentation in R/ecdf_model_plot.R
 \name{ecdf_model_plot}
 \alias{ecdf_model_plot}
-\title{ECDF Plot Comparing Model Strategies (fixed prior)}
+\title{ECDF Plot Comparing MA Models ( with a fixed prior)}
 \usage{
 ecdf_model_plot(
   model,
@@ -68,7 +68,11 @@ are independent.}
 
 \item{label_control, label_intervention}{Arm labels for the density panel.}
 
-\item{title, subtitle, x_label, xlim, x_breaks, color_palette, show_density, font}{Display options.}
+\item{title, subtitle, x_label, xlim, x_breaks, show_density, font}{Display options.}
+
+\item{color_palette}{Colour palette: the name of a built-in palette (see
+\link{bf_palettes}), a vector of colours (optionally named by group), or a
+paletteer name such as "ggsci::nrc_npg". Default is NULL.}
 }
 \value{
 A ggplot (or patchwork) object.

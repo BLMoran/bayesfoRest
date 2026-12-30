@@ -244,7 +244,10 @@ forest_sens_plot(
 
 - color_palette:
 
-  Character vector of colors for the plot.
+  Colour palette: the name of a built-in palette (see
+  [bf_palettes](https://blmoran.github.io/bayesfoRest/reference/bf_palettes.md)),
+  a vector of colours, or a paletteer name such as "ggsci::nrc_npg".
+  Individual `color_*` arguments override it. Default is NULL.
 
 - color_study_posterior:
 
@@ -317,33 +320,28 @@ A patchwork object containing the complete forest plot.
 if (FALSE) { # \dontrun{
 priors <- list(
   vague = list(
-    name      = "Vague",
-    mu_prior  = bf_normal(0, 10),
-    tau_prior = bf_half_cauchy(0, 1)
-  ),
+    name = "Vague",
+    mu_prior = bf_normal(0, 10),
+    tau_prior = bf_half_cauchy(0, 1)),
   weakreg = list(
-    name      = "Weakly Regularising",
-    mu_prior  = bf_normal(0, 1),
-    tau_prior = bf_half_cauchy(0, 0.5)
-  ),
+    name = "Weakly Regularising",
+    mu_prior = bf_normal(0, 1),
+    tau_prior = bf_half_cauchy(0, 0.5)),
   informative = list(
-    name      = "Informative",
-    mu_prior  = bf_normal(0, 0.5),
-    tau_prior = bf_half_cauchy(0, 0.3)
-  )
-)
+    name = "Informative",
+    mu_prior = bf_normal(0, 0.5),
+    tau_prior = bf_half_cauchy(0, 0.3)))
 
 forest_sens_plot(
-  model         = fit,
-  data          = dat,
-  measure       = "OR",
-  study_var      = Author,
-  n_ctrl        = N_Control,
-  n_int         = N_Intervention,
-  event_ctrl    = Event_Control,
-  event_int     = Event_Intervention,
-  priors        = priors,
-  primary_prior = "weakreg"
-)
+  model = fit,
+  data = dat,
+  measure = "OR",
+  study_var = Author,
+  n_ctrl = N_Control,
+  n_int = N_Intervention,
+  event_ctrl = Event_Control,
+  event_int = Event_Intervention,
+  priors = priors,
+  primary_prior = "weakreg")
 } # }
 ```

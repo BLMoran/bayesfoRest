@@ -2,7 +2,7 @@
 % Please edit documentation in R/funnel_plot.R
 \name{funnel_plot}
 \alias{funnel_plot}
-\title{Funnel Plot (multi-backend)}
+\title{Funnel Plot}
 \usage{
 funnel_plot(
   model,
@@ -43,7 +43,8 @@ funnel_plot(
   subtitle = NULL,
   x_label = NULL,
   title_align = "left",
-  font = NULL
+  font = NULL,
+  color_palette = NULL
 )
 }
 \arguments{
@@ -91,6 +92,11 @@ estimate from the data), or \code{"none"}.}
 \item{label_studies}{Logical; label points with study (year).}
 
 \item{title, subtitle, title_align, font}{Display options.}
+
+\item{color_palette}{Colour palette: the name of a built-in palette (see
+\link{bf_palettes}), a vector of colours, or a paletteer name such as
+"ggsci::nrc_npg". Individual \verb{color_*} arguments override it. Default is
+NULL.}
 }
 \value{
 A ggplot object.

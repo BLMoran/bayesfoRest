@@ -2,7 +2,7 @@
 % Please edit documentation in R/ecdf_prior_plot.R
 \name{ecdf_prior_plot}
 \alias{ecdf_prior_plot}
-\title{ECDF Plot Comparing Priors (fixed section)}
+\title{ECDF Plot Comparing Priors (with a fixed MA model)}
 \usage{
 ecdf_prior_plot(
   model,
@@ -58,7 +58,11 @@ needed only if the chosen \code{section_to_plot} requires them.}
 
 \item{label_control, label_intervention}{Arm labels for the density panel.}
 
-\item{title, subtitle, x_label, xlim, x_breaks, color_palette, show_density, font}{Display options.}
+\item{title, subtitle, x_label, xlim, x_breaks, show_density, font}{Display options.}
+
+\item{color_palette}{Colour palette: the name of a built-in palette (see
+\link{bf_palettes}), a vector of colours (optionally named by group), or a
+paletteer name such as "ggsci::nrc_npg". Default is NULL.}
 
 \item{...}{Additional section toggles (e.g. \code{exclude_high_rob},
 \code{incl_pet_peese}, \code{incl_selection_weight}, \code{incl_robma},

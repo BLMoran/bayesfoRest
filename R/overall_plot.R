@@ -72,6 +72,10 @@
 #' @param font Font family for text elements.
 #' @param plot_arrangement Character, "vertical" (stacked) or "horizontal"
 #'   (side by side).
+#' @param color_palette Colour palette: the name of a built-in palette (see
+#'   [bf_palettes]), a vector of colours, or a paletteer name such as
+#'   "ggsci::nrc_npg". Individual `color_*` arguments override it. Default is
+#'   NULL.
 #' @param ... Additional arguments passed to
 #'   \code{extract_forest_draws} (e.g., \code{theta_par},
 #'   \code{tau_par}, \code{study_par} for stanfit/CmdStanMCMC models).
@@ -137,7 +141,23 @@ overall_plot <- function(model,
                          tau_slab_scale = 0.7,
                          font = NULL,
                          plot_arrangement = "vertical",
+                         color_palette = NULL,
                          ...) {
+
+  # Palette colours, except where an individual colour was supplied
+  supplied_args <- names(match.call())
+  rlang::env_bind(rlang::current_env(), !!!palette_args(
+    color_palette,
+    supplied = supplied_args,
+    args = c(
+      color_overall_posterior = "study",
+      color_overall_posterior_outline = "study_outline",
+      color_pred_posterior = "prediction",
+      color_pred_posterior_outline = "prediction_outline",
+      color_favours_control = "control",
+      color_favours_intervention = "intervention",
+      tau_posterior_color = "tau",
+      color_null_range = "tau")))
 
   # Validate inputs
 

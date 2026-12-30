@@ -77,7 +77,10 @@
 #' @param add_rope Logical indicating whether to add a ROPE. Default FALSE.
 #' @param rope_value Numeric vector of length 2 specifying ROPE range.
 #' @param rope_color Color for ROPE shading.
-#' @param color_palette Character vector of colors for the plot.
+#' @param color_palette Colour palette: the name of a built-in palette (see
+#'   [bf_palettes]), a vector of colours, or a paletteer name such as
+#'   "ggsci::nrc_npg". Individual `color_*` arguments override it. Default is
+#'   NULL.
 #' @param color_study_posterior Color for study posterior densities.
 #' @param color_study_posterior_outline Color for study posterior outlines.
 #' @param color_pooled_posterior Fill color for each prior's row.
@@ -180,6 +183,22 @@ forest_sens_plot <- function(model,
                              color_pred_outline = "darkorange2",
                              plot_width = 4,
                              font = NULL) {
+
+  # Palette colours, except where an individual colour was supplied
+  supplied_args <- names(match.call())
+  rlang::env_bind(rlang::current_env(), !!!palette_args(
+    color_palette,
+    supplied = supplied_args,
+    args = c(
+      color_study_posterior = "study",
+      color_study_posterior_outline = "study_outline",
+      color_pooled_posterior = "pooled",
+      color_shrinkage_pointinterval = "shrinkage",
+      color_shrinkage_outline = "shrinkage",
+      color_favours_control = "control",
+      color_favours_intervention = "intervention",
+      color_pred_posterior = "prediction",
+      color_pred_outline = "prediction_outline")))
 
   validate_inputs(
     model = model, data = data, measure = measure,
@@ -348,7 +367,6 @@ forest_sens_plot <- function(model,
     measure = measure,
     effect_type = effect_type,
     subgroup = FALSE,
-    color_palette = color_palette,
     color_study_posterior = color_study_posterior,
     color_study_posterior_outline = color_study_posterior_outline,
     color_pooled_posterior = color_pooled_posterior,

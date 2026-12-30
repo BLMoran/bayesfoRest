@@ -120,7 +120,10 @@ level). Required when any RoBMA option is TRUE.}
 
 \item{x_breaks}{Optional x-axis breaks.}
 
-\item{color_palette}{Optional named vector of colors for sections.}
+\item{color_palette}{Colour palette: the name of a built-in palette (see
+\link{bf_palettes}), a vector of colours, or a paletteer name such as
+"ggsci::nrc_npg". Individual \verb{color_*} arguments override it. Default is
+NULL.}
 
 \item{color_overall_posterior}{Fill color. Default "dodgerblue".}
 
@@ -150,31 +153,26 @@ integrates RoBMA for bias-adjusted sensitivity analyses.
 \dontrun{
 priors <- list(
   vague = list(
-    name      = "Vague",
-    mu_prior  = bf_normal(0, 10),
-    tau_prior = bf_half_cauchy(0, 1)
-  ),
+    name = "Vague",
+    mu_prior = bf_normal(0, 10),
+    tau_prior = bf_half_cauchy(0, 1)),
   weakreg = list(
-    name      = "Weakly Regularising",
-    mu_prior  = bf_normal(0, 1),
-    tau_prior = bf_half_cauchy(0, 0.5)
-  ),
+    name = "Weakly Regularising",
+    mu_prior = bf_normal(0, 1),
+    tau_prior = bf_half_cauchy(0, 0.5)),
   informative = list(
-    name      = "Informative",
-    mu_prior  = bf_normal(0, 0.5),
-    tau_prior = bf_half_cauchy(0, 0.3)
-  )
-)
+    name = "Informative",
+    mu_prior = bf_normal(0, 0.5),
+    tau_prior = bf_half_cauchy(0, 0.3)))
 
 sensitivity_plot(
-  model   = fit,
-  data    = dat,
-  priors  = priors,
+  model = fit,
+  data = dat,
+  priors = priors,
   measure = "OR",
   incl_common_effect = TRUE,
-  exclude_high_rob   = TRUE,
-  rob_var            = rob_rating
-)
+  exclude_high_rob = TRUE,
+  rob_var = Overall)
 }
 
 }

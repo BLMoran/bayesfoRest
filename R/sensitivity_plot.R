@@ -55,7 +55,10 @@
 #' @param title_align Character. "left", "center", or "right".
 #' @param xlim Optional x-axis limits.
 #' @param x_breaks Optional x-axis breaks.
-#' @param color_palette Optional named vector of colors for sections.
+#' @param color_palette Colour palette: the name of a built-in palette (see
+#'   [bf_palettes]), a vector of colours, or a paletteer name such as
+#'   "ggsci::nrc_npg". Individual `color_*` arguments override it. Default is
+#'   NULL.
 #' @param color_overall_posterior Fill color. Default "dodgerblue".
 #' @param color_overall_posterior_outline Outline color. Default "blue".
 #' @param split_color_by_null Logical. Color by null. Default FALSE.
@@ -130,6 +133,18 @@ sensitivity_plot <- function(model,
                              color_favours_intervention = "dodgerblue",
                              plot_width = 4,
                              font = NULL) {
+
+  # Palette colours, except where an individual colour was supplied
+  supplied_args <- names(match.call())
+  rlang::env_bind(rlang::current_env(), !!!palette_args(
+    color_palette,
+    supplied = supplied_args,
+    args = c(
+      color_overall_posterior = "study",
+      color_overall_posterior_outline = "study_outline",
+      color_favours_control = "control",
+      color_favours_intervention = "intervention",
+      color_null_range = "tau")))
 
 # Validation
   validate_inputs_sens_plot(

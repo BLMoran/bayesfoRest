@@ -33,6 +33,7 @@ cmdstanr, and rstanarm."><meta property="og:image" content="https://blmoran.gith
     <li><a class="dropdown-item" href="../articles/bayesma.html">bayesma</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/sensitivity-analysis.html">Sensitivity Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/palettes.html">Colour Palettes</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -100,6 +101,7 @@ cmdstanr, and rstanarm.</p>
 <span>  tau_slab_scale <span class="op">=</span> <span class="fl">0.7</span>,</span>
 <span>  font <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  plot_arrangement <span class="op">=</span> <span class="st">"vertical"</span>,</span>
+<span>  color_palette <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -287,6 +289,13 @@ relative to mu (default 0.7).</p></dd>
 <dt id="arg-plot-arrangement">plot_arrangement<a class="anchor" aria-label="anchor" href="#arg-plot-arrangement"></a></dt>
 <dd><p>Character, "vertical" (stacked) or "horizontal"
 (side by side).</p></dd>
+
+
+<dt id="arg-color-palette">color_palette<a class="anchor" aria-label="anchor" href="#arg-color-palette"></a></dt>
+<dd><p>Colour palette: the name of a built-in palette (see
+<a href="bf_palettes.html">bf_palettes</a>), a vector of colours, or a paletteer name such as
+"ggsci::nrc_npg". Individual <code>color_*</code> arguments override it. Default is
+NULL.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

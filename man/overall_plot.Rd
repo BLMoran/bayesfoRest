@@ -44,6 +44,7 @@ overall_plot(
   tau_slab_scale = 0.7,
   font = NULL,
   plot_arrangement = "vertical",
+  color_palette = NULL,
   ...
 )
 }
@@ -152,6 +153,11 @@ relative to mu (default 0.7).}
 
 \item{plot_arrangement}{Character, "vertical" (stacked) or "horizontal"
 (side by side).}
+
+\item{color_palette}{Colour palette: the name of a built-in palette (see
+\link{bf_palettes}), a vector of colours, or a paletteer name such as
+"ggsci::nrc_npg". Individual \verb{color_*} arguments override it. Default is
+NULL.}
 
 \item{...}{Additional arguments passed to
 \code{extract_forest_draws} (e.g., \code{theta_par},

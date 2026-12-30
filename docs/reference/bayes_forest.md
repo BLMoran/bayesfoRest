@@ -307,7 +307,10 @@ bayes_forest(
 
 - color_palette:
 
-  Character vector of colors for the plot. Default is NULL.
+  Colour palette: the name of a built-in palette (see
+  [bf_palettes](https://blmoran.github.io/bayesfoRest/reference/bf_palettes.md)),
+  a vector of colours, or a paletteer name such as "ggsci::nrc_npg".
+  Individual `color_*` arguments override it. Default is NULL.
 
 - color_study_posterior_null_left:
 

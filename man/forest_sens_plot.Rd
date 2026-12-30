@@ -161,7 +161,10 @@ Default "Intervention".}
 
 \item{rope_color}{Color for ROPE shading.}
 
-\item{color_palette}{Character vector of colors for the plot.}
+\item{color_palette}{Colour palette: the name of a built-in palette (see
+\link{bf_palettes}), a vector of colours, or a paletteer name such as
+"ggsci::nrc_npg". Individual \verb{color_*} arguments override it. Default is
+NULL.}
 
 \item{color_study_posterior}{Color for study posterior densities.}
 
@@ -213,34 +216,29 @@ without individual study rows), see \code{\link[=sensitivity_plot]{sensitivity_p
 \dontrun{
 priors <- list(
   vague = list(
-    name      = "Vague",
-    mu_prior  = bf_normal(0, 10),
-    tau_prior = bf_half_cauchy(0, 1)
-  ),
+    name = "Vague",
+    mu_prior = bf_normal(0, 10),
+    tau_prior = bf_half_cauchy(0, 1)),
   weakreg = list(
-    name      = "Weakly Regularising",
-    mu_prior  = bf_normal(0, 1),
-    tau_prior = bf_half_cauchy(0, 0.5)
-  ),
+    name = "Weakly Regularising",
+    mu_prior = bf_normal(0, 1),
+    tau_prior = bf_half_cauchy(0, 0.5)),
   informative = list(
-    name      = "Informative",
-    mu_prior  = bf_normal(0, 0.5),
-    tau_prior = bf_half_cauchy(0, 0.3)
-  )
-)
+    name = "Informative",
+    mu_prior = bf_normal(0, 0.5),
+    tau_prior = bf_half_cauchy(0, 0.3)))
 
 forest_sens_plot(
-  model         = fit,
-  data          = dat,
-  measure       = "OR",
-  study_var      = Author,
-  n_ctrl        = N_Control,
-  n_int         = N_Intervention,
-  event_ctrl    = Event_Control,
-  event_int     = Event_Intervention,
-  priors        = priors,
-  primary_prior = "weakreg"
-)
+  model = fit,
+  data = dat,
+  measure = "OR",
+  study_var = Author,
+  n_ctrl = N_Control,
+  n_int = N_Intervention,
+  event_ctrl = Event_Control,
+  event_int = Event_Intervention,
+  priors = priors,
+  primary_prior = "weakreg")
 }
 
 }

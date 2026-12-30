@@ -207,7 +207,10 @@ Options: "density" (default) or "pointinterval". Ignored for common-effect model
 
 \item{null_value}{Numeric value specifying x-axis value of the null line. Default is NULL.}
 
-\item{color_palette}{Character vector of colors for the plot. Default is NULL.}
+\item{color_palette}{Colour palette: the name of a built-in palette (see
+\link{bf_palettes}), a vector of colours, or a paletteer name such as
+"ggsci::nrc_npg". Individual \verb{color_*} arguments override it. Default is
+NULL.}
 
 \item{color_study_posterior_null_left}{Color for left side of null study posteriors.}
 

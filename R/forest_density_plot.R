@@ -30,7 +30,6 @@ study.density.plot_fn  <- function(df,
                                    effect_type = "random_effect",
                                    subgroup = FALSE,
                                    subgroup_order = NULL,
-                                   color_palette = NULL,
                                    color_study_posterior = "dodgerblue",
                                    color_study_posterior_outline = "blue",
                                    color_pooled_posterior = "blue",
@@ -70,20 +69,6 @@ study.density.plot_fn  <- function(df,
 
   # Filter out "No Pooled Effect" rows at the beginning
   df <- df |> dplyr::filter(Author != "No Pooled Effect")
-
-  # Apply color palette if provided
-  if (!is.null(color_palette)) {
-    palette_colors <- paletteer::paletteer_d(color_palette, n = 6)
-    color_study_posterior <- palette_colors[2]
-    color_study_posterior_outline <- palette_colors[1]
-    color_pooled_posterior <- palette_colors[3]
-    color_overall_posterior <- palette_colors[5]
-    color_shrinkage_outline <- palette_colors[6]
-    color_shrinkage_pointinterval <- palette_colors[6]
-    if (!is.na(color_shrinkage_fill)) {
-      color_shrinkage_fill <- scales::alpha(palette_colors[6], 0.3)
-    }
-  }
 
   # Get effect size properties
   props <- get_measure_properties(measure)

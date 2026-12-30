@@ -23,7 +23,10 @@
 #' @param prob_reference "null" or "null_range".
 #' @param null_value,null_range,add_null_range,color_null_range Null / ROPE options.
 #' @param label_control,label_intervention Arm labels for the density panel.
-#' @param title,subtitle,x_label,xlim,x_breaks,color_palette,show_density,font Display options.
+#' @param title,subtitle,x_label,xlim,x_breaks,show_density,font Display options.
+#' @param color_palette Colour palette: the name of a built-in palette (see
+#'   [bf_palettes]), a vector of colours (optionally named by group), or a
+#'   paletteer name such as "ggsci::nrc_npg". Default is NULL.
 #' @param ... Additional section toggles (e.g. \code{exclude_high_rob},
 #'   \code{incl_pet_peese}, \code{incl_selection_weight}, \code{incl_robma},
 #'   \code{incl_robma_bma}) passed on to \code{.build_ecdf_draws()}. Set the

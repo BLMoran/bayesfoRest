@@ -88,7 +88,10 @@
 #' @param add_rope Logical indicating whether to add ROPE. Default is FALSE.
 #' @param rope_value Numeric vector of length 2 specifying ROPE range.
 #' @param rope_color Color for ROPE shading.
-#' @param color_palette Character vector of colors for the plot. Default is NULL.
+#' @param color_palette Colour palette: the name of a built-in palette (see
+#'   [bf_palettes]), a vector of colours, or a paletteer name such as
+#'   "ggsci::nrc_npg". Individual `color_*` arguments override it. Default is
+#'   NULL.
 #' @param color_study_posterior_null_left Color for left side of null study posteriors.
 #' @param color_study_posterior_null_right Color for right side of null study posteriors.
 #' @param color_study_posterior Color for study posterior densities.
@@ -201,6 +204,26 @@ bayes_forest <- function(model,
                          add_rob_legend = FALSE,
                          exclude_high_rob = FALSE,
                          font = NULL) {
+
+  color_pooled_posterior <- "blue"
+
+  # Palette colours, except where an individual colour was supplied
+  supplied_args <- names(match.call())
+  rlang::env_bind(rlang::current_env(), !!!palette_args(
+    color_palette,
+    supplied = supplied_args,
+    args = c(
+      color_study_posterior = "study",
+      color_study_posterior_outline = "study_outline",
+      color_pooled_posterior = "pooled",
+      color_overall_posterior = "overall",
+      color_shrinkage_pointinterval = "shrinkage",
+      color_shrinkage_outline = "shrinkage",
+      color_favours_control = "control",
+      color_favours_intervention = "intervention",
+      color_pred_posterior = "prediction",
+      color_pred_outline = "prediction_outline",
+      color_pred_pointinterval = "prediction")))
 
   # Input validation
   validate_inputs(
@@ -445,9 +468,9 @@ bayes_forest <- function(model,
       effect_type = model_type,
       subgroup = FALSE,
       subgroup_order = NULL,
-      color_palette = color_palette,
       color_study_posterior = color_study_posterior,
       color_study_posterior_outline = color_study_posterior_outline,
+      color_pooled_posterior = color_pooled_posterior,
       color_overall_posterior = color_overall_posterior,
       color_shrinkage_outline = color_shrinkage_outline,
       color_shrinkage_pointinterval = color_shrinkage_pointinterval,
@@ -607,9 +630,9 @@ bayes_forest <- function(model,
       effect_type = model_type,
       subgroup = subgroup,
       subgroup_order = subgroup_order,
-      color_palette = color_palette,
       color_study_posterior = color_study_posterior,
       color_study_posterior_outline = color_study_posterior_outline,
+      color_pooled_posterior = color_pooled_posterior,
       color_overall_posterior = color_overall_posterior,
       color_shrinkage_outline = color_shrinkage_outline,
       color_shrinkage_pointinterval = color_shrinkage_pointinterval,
